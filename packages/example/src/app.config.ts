@@ -260,6 +260,10 @@ export const server = config({
     my_room: defineRoom(MyRoom).
       filterBy(["progress"]).
       sortBy({ clients: -1 }),
+    // Keep the mislabelled sample link and scenario-specific names working.
+    my_room_2: defineRoom(MyRoom),
+    seat_room: defineRoom(MyRoom),
+    map_room: defineRoom(MyRoom),
   },
 
   routes: createRouter({

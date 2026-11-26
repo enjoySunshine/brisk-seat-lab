@@ -6,13 +6,19 @@ import { DatabaseDriver } from '@colyseus/database';
 import { MyRoom } from '../MyRoom.ts';
 import { database } from '../db/database.ts';
 
+const seatRoom = defineRoom(MyRoom);
+
 export const server = defineServer({
   // `database` boots under the Vite plugin too, and auto-mounts /auth/*
   database,
   driver: new DatabaseDriver({ database }),
 
   rooms: {
-    my_room: defineRoom(MyRoom),
+    my_room: seatRoom,
+    // Compatibility aliases for links/tests that use the scenario's room name.
+    my_room_2: seatRoom,
+    seat_room: seatRoom,
+    map_room: seatRoom,
   },
 
   express: (app) => {

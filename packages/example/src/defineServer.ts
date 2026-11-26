@@ -19,6 +19,9 @@ const gameServer = defineServer({
 
   rooms: {
     my_room: defineRoom(MyRoom),
+    my_room_2: defineRoom(MyRoom),
+    seat_room: defineRoom(MyRoom),
+    map_room: defineRoom(MyRoom),
   },
 
   // transport: new uWebSocketsTransport({}),
